@@ -1,1 +1,2 @@
 # Own phishing domains, one per line. Lines starting with # are ignored.
+phishing-test.vi-safety.example
