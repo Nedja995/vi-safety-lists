@@ -29,10 +29,11 @@ test('normaliseDomain keeps valid domains, lowercased, without trailing dot', ()
   assert.equal(normaliseDomain(' Evil.Example.COM. '), 'evil.example.com');
   assert.equal(normaliseDomain('a-b.pages.dev'), 'a-b.pages.dev');
   assert.equal(normaliseDomain('xn--80ak6aa92e.com'), 'xn--80ak6aa92e.com');
+  assert.equal(normaliseDomain('a.0xyz'), 'a.0xyz'); // not hex — a domain
 });
 
 test('normaliseDomain drops IPs, wildcards, single labels and invalid labels', () => {
-  for (const entry of ['192.168.0.1', '[::1]', '*.example.com', 'localhost', '-bad.com', 'bad-.com', 'a..com', 'ex ample.com', '', `${'a'.repeat(64)}.com`]) {
+  for (const entry of ['192.168.0.1', '178.17.58.0x31', 'a.0x', 'a.0xFF', '[::1]', '*.example.com', 'localhost', '-bad.com', 'bad-.com', 'a..com', 'ex ample.com', '', `${'a'.repeat(64)}.com`]) {
     assert.equal(normaliseDomain(entry), '', entry);
   }
 });

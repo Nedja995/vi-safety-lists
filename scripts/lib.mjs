@@ -6,20 +6,23 @@
 /** One DNS label: 1–63 chars, letters / digits / hyphen, no hyphen at either end. */
 const LABEL_PATTERN = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 const MAX_DOMAIN_LENGTH = 253;
+/** URL standard "ends in a number": a last label of digits or `0x<hex>` makes the host IPv4. */
+const NUMERIC_LABEL_PATTERN = /^(?:\d+|0x[0-9a-f]*)$/;
 const SIGN_ALGORITHM = { name: 'ECDSA', hash: 'SHA-256' };
 const KEY_ALGORITHM = { name: 'ECDSA', namedCurve: 'P-256' };
 
 /**
  * Normalise a list entry to a lowercase domain name.
  * @param {string} entry
- * @returns {string} the domain, or '' for IP addresses, wildcards and invalid entries
+ * @returns {string} the domain, or '' for IP addresses (also `a.0x1f`, which the URL
+ *   standard parses as IPv4 — Firefox rejects the whole rule update), wildcards and invalid entries
  */
 export function normaliseDomain(entry) {
   const domain = String(entry).trim().toLowerCase().replace(/\.$/, '');
   if (domain === '' || domain.length > MAX_DOMAIN_LENGTH) return '';
   const labels = domain.split('.');
   if (labels.length < 2 || !labels.every((label) => LABEL_PATTERN.test(label))) return '';
-  if (/^\d+$/.test(labels.at(-1))) return ''; // IPv4 literal
+  if (NUMERIC_LABEL_PATTERN.test(labels.at(-1))) return ''; // IPv4, incl. hex (`0x31`)
   return domain;
 }
 
