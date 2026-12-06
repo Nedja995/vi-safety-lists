@@ -1,0 +1,20 @@
+# Hosts never published as a whole domain: blocking one would break a shared service.
+# Exact match only — subdomains (e.g. user-site.pages.dev) are still published.
+github.com
+raw.githubusercontent.com
+gitlab.com
+dropbox.com
+www.dropbox.com
+cdn.discordapp.com
+pages.dev
+workers.dev
+vercel.app
+github.io
+netlify.app
+web.app
+firebaseapp.com
+blogspot.com
+weebly.com
+wixsite.com
+webflow.io
+r2.dev

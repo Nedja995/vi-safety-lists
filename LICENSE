@@ -1,0 +1,9 @@
+Copyright (c) 2026 ViTec. All rights reserved.
+
+The list data published from this repository (lists.json and the files in
+additions/) is licensed only for use by the VI Safety browser extension.
+Copying, redistributing, or building derivative lists from it requires prior
+written permission from ViTec.
+
+Third-party sources merged into the lists keep their own licences — see
+THIRD_PARTY_NOTICES.md.

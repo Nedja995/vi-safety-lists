@@ -1,0 +1,28 @@
+{
+  "categories": {
+    "phishing": {
+      "maxDomains": 300000,
+      "additions": "additions/phishing.txt",
+      "sources": [
+        {
+          "name": "PhishDestroy",
+          "url": "https://raw.githubusercontent.com/phishdestroy/destroylist/main/list.json",
+          "format": "json-array",
+          "license": "MIT"
+        }
+      ]
+    },
+    "malware": {
+      "maxDomains": 150000,
+      "additions": "additions/malware.txt",
+      "sources": [
+        {
+          "name": "Tempest Solutions",
+          "url": "https://raw.githubusercontent.com/Tempest-Solutions-Company/pihole_blocklists/main/malware.txt",
+          "format": "text-lines",
+          "license": "MIT (Install.md)"
+        }
+      ]
+    }
+  }
+}
